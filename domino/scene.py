@@ -89,7 +89,7 @@ def turning(name, i, face):
     else: a_.default_value = srgb("#101317"); b_.default_value = srgb("#0F5F4A" if i < N - 1 else "#FFFFFF")
     L.new([q for q in mx.outputs if q.type == "RGBA"][0], p.inputs["Base Color"]); p.inputs["Emission Color"].default_value = srgb("#4FDCA9"); L.new(M("MULTIPLY", edge, 3.0), p.inputs["Emission Strength"])
     return m, v.outputs[0]
-SET = mat("set", "#C9D1CE", .7); GREEN = mat("green", "#0F5F4A", .38); WALLW = mat("wall", "#F5F3EC", .6); MINT = mat("mint", "#4FDCA9", .5); INK = mat("ink", "#101317", .4)
+SET = mat("set", "#E6EBE8", .7); GREEN = mat("green", "#0F5F4A", .38); WALLW = mat("wall", "#F5F3EC", .6); MINT = mat("mint", "#4FDCA9", .5); INK = mat("ink", "#101317", .4)
 WARM = mat("warm", "#FFFFFF", .5); w_ = WARM.node_tree.nodes["Principled BSDF"]; w_.inputs["Emission Color"].default_value = srgb("#FFC879"); w_.inputs["Emission Strength"].default_value = 2.2
 
 # ---------------------------------------------------------------- geometry
@@ -144,8 +144,8 @@ CD = bpy.data.cameras.new("cam"); CAM = bpy.data.objects.new("cam", CD); COL.obj
 G = B[-1]; ENDW = 3.1; ZC = G["h"] - .06 - ENDW * 16 / 9 / 2; YF = G["y"] - G["t"]; ENDT = .15
 FRONT = ((-.55, -11.8, 5.6), (0, 3.4, 2.62), .156)
 K = [(0, (-1.5, -7.2, 1.35), (0, 0, .78), .150), (45, (-1.2, -7.6, 1.8), (0, .2, .95), .150), (105, (-1.0, -9.4, 3.4), (0, 1.4, 1.6), .150), (165, FRONT[0], FRONT[1], .156), (195, (-.2, -11.7, 5.5), (0, 3.4, 2.6), .156),
-     (222, (4.6, -8.2, 3.9), (0, 2.2, 1.7), .185), (248, (9.2, .8, 2.5), (0, 4.2, 1.9), .26), (268, (7.4, 11.2, 1.3), (0, 7.4, 2.5), .33), (285, (3.3, YSHOP + 6.9, .8), (.1, YS, 2.35), .36), (345, (2.5, YSHOP + 6.5, .85), (.1, YS, 2.25), .36),
-     (375, (9.2, 4.0, 3.2), (0, 5.2, 2.6), .27), (405, (.9, -11.9, 5.7), FRONT[1], .156), (510, (-.5, -11.6, 5.5), (0, 3.5, 2.62), .156), (565, (0, YF - ENDW / 2 / ENDT, ZC), (0, YF, ZC), ENDT), (580, (0, YF - ENDW / 2 / ENDT, ZC), (0, YF, ZC), ENDT)]
+     (222, (5.0, -8.6, 4.0), (0, 2.4, 1.8), .21), (248, (10.8, .4, 2.9), (0, 4.6, 2.2), .33), (268, (9.0, 11.6, 1.7), (.2, 8.2, 2.5), .40), (285, (3.3, YSHOP + 6.9, .8), (.1, YS, 2.35), .36), (345, (2.5, YSHOP + 6.5, .85), (.1, YS, 2.25), .36),
+     (375, (10.6, 4.0, 3.4), (0, 4.6, 2.4), .36), (405, (.9, -11.9, 5.7), FRONT[1], .156), (510, (-.5, -11.6, 5.5), (0, 3.5, 2.62), .156), (565, (0, YF - ENDW / 2 / ENDT, ZC), (0, YF, ZC), ENDT), (580, (0, YF - ENDW / 2 / ENDT, ZC), (0, YF, ZC), ENDT)]
 def cam(f):
     i = max(j for j in range(len(K) - 1) if K[j][0] <= f); a, b = K[i], K[i + 1]; d = b[0] - a[0]; t = (f - a[0]) / d
     vec = lambda k: Vector(k[1]).to_tuple() + tuple(k[2]) + (k[3],); A_, B_ = vec(a), vec(b)
@@ -166,10 +166,10 @@ def pose(f):
     CATCHER.location = (0, YS, -HS - .1 + (HS + .1) * back(seg(f, 276, 9), .8)) if f < 480 else (0, YS, -(HS + .1) * io(seg(f, 480, 20)))
     b = io(seg(f, 290, 50)) * .35 + io(seg(f, 385, 40)) * .65; dim = io(seg(f, 30, 165)) * (1 - io(seg(f, 285, 40)))
     cy = cam(f)[4]
-    aim(KEY, (-7, cy - 5, 11), (0, cy + 1, 1.5)); KEY.data.energy = lerp(1500, 2350, b) * (1 - .35 * dim)
+    aim(KEY, (-7, cy - 5, 11), (0, cy + 1, 1.5)); KEY.data.energy = lerp(1900, 2350, b) * (1 - .22 * dim)
     aim(RIM, (8, cy + 8, 7), (0, cy, 2)); RIM.data.energy = 1100
     aim(FILL, (3, cy + (9 if 262 < f < 372 else -13), 8), (0, cy, 2)); FILL.data.energy = lerp(500, 1300, b) if not 262 < f < 372 else 1300
-    BGN[1].default_value = lerp(.42, .80, b) - .12 * dim
+    BGN[1].default_value = lerp(.66, .84, b) - .10 * dim
     c = cam(f); q = sum(math.exp(-(f - l) / 2.5) * math.cos((f - l) * 2.1) * a for l, a in [(LAND[i], .012 + .012 * i) for i in range(1, N)] + [(285, .16)] if f >= l)
     CAM.location = (c[0], c[1], c[2] + q); CAM.rotation_euler = (Vector((c[3], c[4], c[5] + q * .4)) - Vector(CAM.location)).to_track_quat("-Z", "Y").to_euler(); CD.lens = 18 / c[6]
 
