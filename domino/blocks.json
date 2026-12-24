@@ -1,0 +1,50 @@
+[
+ {
+  "pain": "Packing at midnight",
+  "answer": "We pack and ship",
+  "w": 2.0,
+  "h": 0.78,
+  "ty": 0.4,
+  "fs": 0.185
+ },
+ {
+  "pain": "No space for stock",
+  "answer": "We store it",
+  "w": 2.3,
+  "h": 1.42,
+  "ty": 0.33,
+  "fs": 0.215
+ },
+ {
+  "pain": "Customs bills",
+  "answer": "Stock inside the EU",
+  "w": 2.65,
+  "h": 2.2,
+  "ty": 0.4,
+  "fs": 0.265
+ },
+ {
+  "pain": "Damaged deliveries",
+  "answer": "Photos on arrival",
+  "w": 3.05,
+  "h": 3.15,
+  "ty": 0.48,
+  "fs": 0.3
+ },
+ {
+  "pain": "Returns piling up",
+  "answer": "Returns handled",
+  "w": 3.5,
+  "h": 4.3,
+  "ty": 0.58,
+  "fs": 0.36
+ },
+ {
+  "pain": "Lost customers",
+  "answer": "",
+  "w": 4.1,
+  "h": 5.8,
+  "ty": 0.92,
+  "fs": 0.48
+ }
+]
