@@ -3,8 +3,8 @@
 # chunks already in domino/chunks are skipped. Run again to resume.
 cd "$(dirname "$0")"; FR=/tmp/claude-0/domino-frames; mkdir -p $FR
 BR=$(git branch --show-current)
-for a in $(seq 0 40 560); do
-  b=$((a + 39)); [ $b -gt 568 ] && b=568; o=chunks/c$(printf %03d $a).mp4
+for a in $(seq 0 20 560); do
+  b=$((a + 19)); [ $b -gt 568 ] && b=568; o=chunks/c$(printf %03d $a).mp4
   [ -s $o ] && continue
   SKIP=1 python3.13 scene.py $FR 720 7 $a:$b 2>&1 | grep -E "^FRAME|Error"
   [ "$(for f in $(seq $a $b); do ls $FR/f$(printf %04d $f).png; done 2>/dev/null | wc -l)" = $((b - a + 1)) ] || { echo "CHUNK $a INCOMPLETE"; exit 1; }
